@@ -38,14 +38,16 @@ LANG = {
     "ko": {
         "site_name": "해법동반 법률사무소",
         "locale": "ko_KR",
-        "image_alt": "해법동반 법률사무소 라운지와 회의실",
+        "image": "og-ko.png",
+        "image_alt": "해법동반 법률사무소 로고",
         "fonts": "family=Noto+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@500;600",
-        "og_note": "<!-- 카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·사진 -->\n",
+        "og_note": "<!-- 카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·그림 -->\n",
     },
     "en": {
         "site_name": "HBDB Partners",
         "locale": "en_US",
-        "image_alt": "The lounge and meeting rooms at HBDB Partners",
+        "image": "og-en.png",
+        "image_alt": "HBDB Partners logo",
         "fonts": FONTS_SERIF_ONLY,
         "og_note": "",
     },
@@ -134,7 +136,7 @@ def check_page(path, meta, parts):
 
 
 def share_tags(meta, info, url):
-    """카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·사진(og 태그)."""
+    """카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·그림(og 태그)."""
     return "".join([
         info["og_note"],
         '<meta property="og:type" content="website">\n',
@@ -143,7 +145,7 @@ def share_tags(meta, info, url):
         f'<meta property="og:title" content="{meta["title"]}">\n',
         f'<meta property="og:description" content="{meta["description"]}">\n',
         f'<meta property="og:url" content="{url}">\n',
-        f'<meta property="og:image" content="{SITE}/assets/og-image.jpg">\n',
+        f'<meta property="og:image" content="{SITE}/assets/{info["image"]}">\n',
         '<meta property="og:image:width" content="1200">\n',
         '<meta property="og:image:height" content="630">\n',
         f'<meta property="og:image:alt" content="{info["image_alt"]}">\n',
