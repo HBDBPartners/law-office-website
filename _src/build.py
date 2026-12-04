@@ -40,7 +40,7 @@ LANG = {
         "locale": "ko_KR",
         "image_alt": "해법동반 법률사무소 라운지와 회의실",
         "fonts": "family=Noto+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@500;600",
-        "og_note": "<!-- 카카오톡·메신저 등에 링크를 보낼 때 뜨는 제목·설명·사진 -->\n",
+        "og_note": "<!-- 카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·사진 -->\n",
     },
     "en": {
         "site_name": "HBDB Partners",
@@ -51,9 +51,9 @@ LANG = {
     },
 }
 
-# 첫 화면 동작 전 화면을 가리는 표시를 붙이고, 3초 안에 동작이 시작되지 않으면 떼어 마지막 화면을 보임
+# 첫 화면 동작 전 화면을 가리는 표시를 붙이고, 3초 안에 동작이 시작되지 않으면 제거하여 마지막 화면을 보임
 # 첫 화면 동작이 기다리는 글꼴은 CSS를 읽기 전에 미리 받기 시작함
-# 마루부리는 한글 첫 화면에만 쓰므로 한글 홈에서만 미리 받음
+# 마루부리는 한글 홈에서만 미리 받음
 HERO_PRELOAD = {
     "ko": ["KimjungchulMyungjo-Light-hero.woff2", "MaruBuri-Regular-ksx1001.woff2"],
     "en": ["KimjungchulMyungjo-Light-hero.woff2"],
@@ -134,7 +134,7 @@ def check_page(path, meta, parts):
 
 
 def share_tags(meta, info, url):
-    """카카오톡·메신저 등에 링크를 보낼 때 뜨는 제목·설명·사진(og 태그)."""
+    """카카오톡·메신저 등에 링크를 보낼 때 표시되는 제목·설명·사진(og 태그)."""
     return "".join([
         info["og_note"],
         '<meta property="og:type" content="website">\n',
@@ -235,7 +235,7 @@ def check_fonts(pages):
     for font in sorted({f for fonts in HERO_PRELOAD.values() for f in fonts}):
         if not (ROOT / "assets" / "fonts" / font).exists() or font not in css:
             sys.exit(f"미리 받기 글꼴 파일 {font}: assets/fonts에 없거나 style.css에서 쓰지 않음")
-    # 마루부리 파일은 KS X 1001 한글 2,350자만 담으므로 그 밖의 한글을 찾음
+    # 마루부리 파일에 없는 한글(KS X 1001 2,350자 밖)을 찾음
     for src in pages + sorted((SRC / "partials").glob("*.html")):
         rare = sorted({c for c in src.read_text(encoding="utf-8") if "가" <= c <= "힣" and not _in_ksx1001(c)})
         if rare:
@@ -255,7 +255,7 @@ def stray_html(outputs):
     found = set()
     for path in ROOT.rglob("*.html"):
         rel = path.relative_to(ROOT)
-        # 밑줄·마침표로 시작하는 최상위 폴더는 GitHub Pages가 공개하지 않으므로 검사에서 제외함
+        # GitHub Pages가 공개하지 않는 밑줄·마침표로 시작하는 최상위 폴더는 검사에서 제외함
         if not rel.parts[0].startswith(("_", ".")):
             found.add(rel)
     return sorted(found - outputs)

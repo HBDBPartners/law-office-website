@@ -1,6 +1,6 @@
 // 첫 화면 사무소명 동작
 // 「해법」 「동반」 두 줄에 문구가 한 글자씩 나타났다가 사라진 뒤, 「동반」이 「해법」 옆으로 올라가고 「법률사무소」와 소개 문단이 나타남
-// 영문 페이지는 마지막에 「해법동반」이 한 글자씩 「HBDB」로 바뀐 뒤 「Partners」와 소개 문단이 나타남
+// 영문 페이지는 마지막에 「해법동반」이 한 글자씩 「HBDB」로 전환된 뒤 「Partners」와 소개 문단이 나타남
 (function () {
   var text = document.querySelector('.hero-text');
   var motto = document.querySelector('.motto');
@@ -58,7 +58,7 @@
     return out;
   }
 
-  // 영문 페이지 4단계: 해→H, 법→B, 동→D, 반→B로 한 글자씩 바뀐 뒤 네 글자가 왼쪽으로 모여 「HBDB」가 되고 「Partners」와 소개 문단이 나타남
+  // 영문 페이지 4단계: 해→H, 법→B, 동→D, 반→B로 한 글자씩 전환된 뒤 네 글자가 왼쪽으로 모여 「HBDB」가 되고 「Partners」와 소개 문단이 나타남
   function toMark(hb, db, mark) {
     var syl = wrap(hb, 's').concat(wrap(db, 's'));
     var pt = mark.querySelector('.pt');
@@ -84,7 +84,7 @@
       });
     });
 
-    // 네 글자가 모두 바뀐 뒤 왼쪽으로 모이고, 모이는 도중에 「Partners」와 소개 문단이 나타남
+    // 네 글자가 모두 전환된 뒤 왼쪽으로 모이고, 모이는 도중에 「Partners」와 소개 문단이 나타남
     later(3 * 130 + 450, function () {
       letters.forEach(function (l, i) {
         l.animate(
@@ -99,7 +99,7 @@
     });
   }
 
-  // 첫 화면 문구에 쓰는 글꼴만 받은 뒤 시작해 높이를 정확히 잼
+  // 첫 화면 문구에 쓰는 글꼴만 받은 뒤 시작해 높이를 정확히 측정함
   // 로고 글꼴은 한글·영문 모두, 마루부리는 한글 페이지에서만 기다림
   // 본문용 글꼴은 기다리지 않으며, 글꼴을 받지 못해도 대체 글꼴로 시작함
   var waits = [];
@@ -122,8 +122,8 @@
     text.style.height = endH + 'px';
 
     // PC(861px 이상)에서는 「해법」 「동반」을 세로로 놓은 덩어리의 가운데를 사진 세로 가운데에 맞춤
-    // 「해법」은 마지막 화면까지 움직이지 않으므로 마지막 화면도 같은 거리만큼 함께 옮겨짐
-    // 모바일은 문구를 사진 아래쪽에 두는 배치를 그대로 씀
+    // 마지막 화면도 같은 거리만큼 함께 옮겨짐
+    // 모바일은 문구를 사진 아래쪽에 배치하는 구성을 그대로 씀
     if (window.matchMedia('(min-width: 861px)').matches) {
       var photo = document.querySelector('.hero-photo').getBoundingClientRect();
       var top = motto.querySelector('.hb').getBoundingClientRect().top;
@@ -173,9 +173,9 @@
     });
 
     // 3단계: 「동반」이 곡선을 그리며 「해법」 옆으로 올라감
-    // 오른쪽으로 먼저 간 뒤 위로 휘는 곡선이라 「해법」 위를 지나가지 않음
+    // 오른쪽으로 먼저 이동한 뒤 위로 휘는 곡선으로, 「해법」 위를 지나가지 않음
     function moveUp() {
-      // 문구를 숨기면 같은 줄의 기준선이 이동해 「동반」이 먼저 움찔하므로, 숨기기 전 위치를 출발점으로 잼
+      // 문구를 숨기면 같은 줄의 기준선이 이동해 「동반」이 먼저 조금 이동하므로, 숨기기 전 위치를 출발점으로 측정함
       var a = db.getBoundingClientRect();
       p1.style.display = 'none';
       p2.style.display = 'none';
