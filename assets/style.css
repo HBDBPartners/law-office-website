@@ -316,30 +316,46 @@ html:lang(en) .back .chev { vertical-align: .5px; }
 .years span { font-variant-numeric: tabular-nums; }
 
 /* 홈 첫 화면 아래에 제목 없이 업무분야 요약을 두고, 자세한 내용은 업무분야 페이지로 연결 */
-/* 분야 구획이 메뉴바와 바닥글(77px)을 뺀 남은 화면을 채우고, 분야 칸은 그 가운데에 배치함 */
-.home-sec { max-width: 900px; min-height: calc(100svh - var(--head-h) - 1px - 77px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
-/* 분야 칸은 선으로만 나누고 배경·사진·둥근 모서리 없음, 좁은 PC와 태블릿은 2열 */
-.fields { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+/* 분야 구획이 메뉴바와 바닥글을 뺀 남은 화면을 채우고, 분야 칸은 그 가운데에 배치함 */
+/* 바닥글 높이는 home-fit.js가 잰 값이며, 스크립트가 없을 때는 국문 PC 바닥글 높이 94px을 사용함 */
+.home-sec { max-width: 900px; min-height: calc(100svh - var(--head-h) - 1px - var(--foot-h, 94px)); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
+/* 분야 칸은 선으로만 나누고 배경·사진·둥근 모서리 없음 */
+.fields { display: grid; border-top: 1px solid var(--line); }
 .field { display: flex; border-bottom: 1px solid var(--line); }
-.field:nth-child(odd) { border-right: 1px solid var(--line); }
-/* 2열에서 홀로 남는 마지막 칸은 오른쪽 선 없음 */
-.field:last-child:nth-child(odd) { border-right: 0; }
-/* 넓은 PC는 위 3칸을 넓게, 아래 4칸을 좁게 두어 일곱 칸의 양 끝을 맞춤 */
-/* 아래 칸 너비 260px에서 「바이오·헬스케어」가 한 줄에 들어가도록 본문 폭을 1040px로 지정함 */
-@media (min-width: 1200px) {
-  .home-sec { max-width: calc(1040px + 2 * var(--wrap-pad)); }
-  .fields { grid-template-columns: repeat(12, 1fr); }
-  .field, .field:nth-child(odd) { border-right: 1px solid var(--line); }
-  .field:nth-child(-n+3) { grid-column: span 4; }
-  .field:nth-child(n+4) { grid-column: span 3; }
-  .field:nth-child(3), .field:nth-child(7) { border-right: 0; }
-  .field-link { padding: 40px 44px 44px 28px; }
-  .field-name { font-size: 20px; }
-}
 .field-link { position: relative; flex: 1; display: block; padding: 44px 56px 48px 32px; color: inherit; text-decoration: none; }
 .field-link:hover { background: var(--hover-bg); }
 .field-name { display: block; font: 600 22px/1.4 var(--serif); }
 .field-desc { display: block; margin-top: 10px; font-size: calc(13.5px * var(--sans)); line-height: 1.75; color: var(--ink-soft); }
+/* 아래 배치 규칙은 분야 칸 7개 기준이며, 분야 수가 바뀌면 칸 위치와 오른쪽 선 규칙도 함께 수정함 */
+/* 칸 오른쪽 안쪽 여백은 설명 끝과 꺾쇠 사이가 15px 이상이 되도록 44px로 고정함 */
+/* 넓은 PC는 위 3칸을 넓게, 아래 4칸을 좁게 두어 일곱 칸의 양 끝을 맞춤 */
+/* 아래 칸에서 설명이 두 줄을 넘지 않는 너비인 1100px부터 적용하고, 화면 폭에 따라 여백과 글자 크기를 연속으로 변경함 */
+@media (min-width: 1100px) {
+  .home-sec { --sec-pad: min(calc(20vw - 140px), 160px); max-width: calc(1040px + 2 * var(--sec-pad)); padding-left: var(--sec-pad); padding-right: var(--sec-pad); }
+  .fields { grid-template-columns: repeat(12, 1fr); }
+  .field { border-right: 1px solid var(--line); }
+  .field:nth-child(-n+3) { grid-column: span 4; }
+  .field:nth-child(n+4) { grid-column: span 3; }
+  .field:nth-child(3), .field:nth-child(7) { border-right: 0; }
+  .field-link { padding: min(3vw, 40px) 44px min(3.3vw, 44px) min(2vw, 28px); }
+  .field-name { font-size: min(calc(13px + .6vw), 20px); }
+  .field-desc { margin-top: clamp(8px, .7vw, 10px); font-size: calc(min(calc(10px + .3vw), 13.5px) * var(--sans)); }
+}
+/* 좁은 PC와 태블릿은 2칸, 3칸, 2칸 세 줄로 두어 빈칸 없이 채우고, 가운데 줄 칸에서도 분야 이름이 한 줄에 들어가도록 글자를 18px로 통일함 */
+@media (min-width: 621px) and (max-width: 1099px) {
+  .fields { grid-template-columns: repeat(6, 1fr); }
+  .field { border-right: 1px solid var(--line); }
+  .field:nth-child(-n+2), .field:nth-child(n+6) { grid-column: span 3; }
+  .field:nth-child(n+3):nth-child(-n+5) { grid-column: span 2; }
+  .field:nth-child(2), .field:nth-child(5), .field:nth-child(7) { border-right: 0; }
+  .field-link { padding: 30px 44px 34px 18px; }
+  .field-name { font-size: 18px; }
+}
+/* 좁은 PC는 좌우 여백을 줄여 칸 너비를 확보하고 설명 글자를 한 단계 줄임 */
+@media (min-width: 861px) and (max-width: 1099px) {
+  .home-sec { max-width: none; padding-left: 32px; padding-right: 32px; }
+  .field-desc { margin-top: 8px; font-size: calc(12.5px * var(--sans)); }
+}
 /* 홈에서 첫 화면 맨 위와 목록 시작 근처에서 스크롤을 멈추면 그 위치에 맞춤, 목록 안은 자유 스크롤 */
 html:has(.home-sec) { scroll-snap-type: y proximity; scroll-padding-top: calc(var(--head-h) + 1px); }
 /* 분야 구획 시작에 맞추면 분야 칸과 바닥글이 한 화면에 들어옴 */
@@ -489,7 +505,6 @@ html:lang(en) .foot { font-size: 11px; }
   .home-sec { min-height: 0; padding-top: 108px; padding-bottom: 120px; }
   /* 모바일은 한 칸씩 세로로 쌓고, 설명 두 줄 기준으로 칸 높이를 같게 함 */
   .fields { grid-template-columns: 1fr; }
-  .field:nth-child(odd) { border-right: 0; }
   /* 105px = 위아래 여백 36 + 이름 22 + 간격 4 + 설명 두 줄 43 */
   .field-link { display: grid; align-content: center; padding: 18px 40px 18px 16px; min-height: 105px; }
   .field-name { font-size: 16px; }

@@ -21,7 +21,7 @@ SITE = "https://hbdbpartners.com"
 
 # 캐시 버전에 반영하는 파일: HTML이 ?v를 붙여 부르는 파일이며, 내용이 변경되면 ?v 값도 변경되어 브라우저가 새 파일을 받음
 # CSS가 부르는 그림(icon.svg, arrow-external.svg), 사진, assets/fonts의 글꼴 파일에는 ?v가 붙지 않으므로, 교체할 때는 파일 이름을 변경함
-VERSIONED = ["style.css", "menu.js", "scrollbar.js", "hero.js", "contact-map.js", "logo-ko.svg", "logo-en.svg"]
+VERSIONED = ["style.css", "menu.js", "scrollbar.js", "hero.js", "home-fit.js", "contact-map.js", "logo-ko.svg", "logo-en.svg"]
 
 # 페이지 설정에 쓸 수 있는 이름과 구역 이름: 오타를 오류로 알리기 위한 목록
 KEYS = {"lang", "title", "description", "path", "alt", "other", "nav", "hero", "layout", "main_class", "noindex"}
@@ -62,6 +62,7 @@ HERO_SCRIPTS = (
     '<script>document.documentElement.classList.add("js");setTimeout(function(){var m=document.querySelector(".motto");'
     'if(m&&!m.classList.contains("ready"))document.documentElement.classList.remove("js")},3000)</script>\n'
     '<script src="/assets/hero.js?v=$v" defer></script>\n'
+    '<script src="/assets/home-fit.js?v=$v" defer></script>\n'
 )
 
 
