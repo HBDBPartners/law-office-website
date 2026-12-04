@@ -174,6 +174,9 @@ def head(meta, parts, v, source):
     if "noindex" in meta:
         out.append(f"<!-- {meta['noindex']} -->\n")
         out.append('<meta name="robots" content="noindex">\n')
+    else:
+        # 검색 결과의 그림 미리보기 표시 안 함
+        out.append('<meta name="robots" content="max-image-preview:none">\n')
     if not bare:
         url = SITE + meta["path"]
         out.append(f'<link rel="canonical" href="{url}">\n')
