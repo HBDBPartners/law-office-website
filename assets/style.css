@@ -310,10 +310,24 @@ html:lang(en) .back .chev { vertical-align: .5px; }
 /* 홈 첫 화면 아래에 제목 없이 업무분야 요약을 두고, 자세한 내용은 업무분야 페이지로 연결 */
 /* 분야 구획이 메뉴바와 바닥글(77px)을 뺀 남은 화면을 채우고, 분야 칸은 그 가운데에 배치함 */
 .home-sec { max-width: 900px; min-height: calc(100svh - var(--head-h) - 1px - 77px); display: flex; flex-direction: column; justify-content: center; padding-top: 40px; padding-bottom: 40px; }
-/* 분야 네 개를 선으로만 나눈 2×2 칸으로 구성함, 배경·사진·둥근 모서리 없음 */
+/* 분야 칸은 선으로만 나누고 배경·사진·둥근 모서리 없음, 좁은 PC와 태블릿은 2열 */
 .fields { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .field { display: flex; border-bottom: 1px solid var(--line); }
 .field:nth-child(odd) { border-right: 1px solid var(--line); }
+/* 2열에서 홀로 남는 마지막 칸은 오른쪽 선 없음 */
+.field:last-child:nth-child(odd) { border-right: 0; }
+/* 넓은 PC는 위 3칸을 넓게, 아래 4칸을 좁게 두어 일곱 칸의 양 끝을 맞춤 */
+/* 아래 칸 너비 260px에서 「바이오·헬스케어」가 한 줄에 들어가도록 본문 폭을 1040px로 지정함 */
+@media (min-width: 1200px) {
+  .home-sec { max-width: calc(1040px + 2 * var(--wrap-pad)); }
+  .fields { grid-template-columns: repeat(12, 1fr); }
+  .field, .field:nth-child(odd) { border-right: 1px solid var(--line); }
+  .field:nth-child(-n+3) { grid-column: span 4; }
+  .field:nth-child(n+4) { grid-column: span 3; }
+  .field:nth-child(3), .field:nth-child(7) { border-right: 0; }
+  .field-link { padding: 40px 44px 44px 28px; }
+  .field-name { font-size: 20px; }
+}
 .field-link { position: relative; flex: 1; display: block; padding: 44px 56px 48px 32px; color: inherit; text-decoration: none; }
 .field-link:hover { background: var(--hover-bg); }
 .field-name { display: block; font: 600 22px/1.4 var(--serif); }
